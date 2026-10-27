@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { FaqItem } from '~/components/FaqSection.vue'
+
 const hoveredCard = ref<number | null>(null)
 
 useSeoMeta({
@@ -109,6 +111,29 @@ const logos = [
   { src: '/Images/Client_Logo/Pink_Label_logo_1@2x.png', alt: 'Pinklabel', h: 'h-[45px]' },
   { src: '/Images/Client_Logo/Asset_1@500x_1@2x.png', alt: 'Piok English', h: 'h-[52px]' },
   { src: '/Images/Client_Logo/Asset_1@500x_2@2x.png', alt: 'Go German', h: 'h-[54px]' }
+]
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What branding services does Macawoo offer?',
+    answer: 'Macawoo offers brand strategy, brand identity, packaging design, UI/UX design, corporate design and creative design. Together these cover how a brand is positioned, how it looks and sounds, and how it shows up on packaging, websites and business materials.'
+  },
+  {
+    question: 'What is Macawoo\'s branding process?',
+    answer: 'Every branding project follows four stages: Discover (uncovering the core truth of the business), Define (structuring the narrative and positioning), Design (crafting the visual and verbal identity) and Deliver (launching the brand into the world).'
+  },
+  {
+    question: 'What is the difference between a logo and a brand identity?',
+    answer: 'A logo is one mark. A brand identity is the full system around it: positioning, messaging, colour, typography, imagery and tone of voice, applied consistently everywhere customers meet the brand. The identity is what builds recognition and trust over time.'
+  },
+  {
+    question: 'Where is Macawoo based?',
+    answer: 'Macawoo is based in Kochi, Kerala, India, and works with businesses across India and the UAE.'
+  },
+  {
+    question: 'How do I start a branding project with Macawoo?',
+    answer: 'Use the contact form at macawoo.co/contact, email info@macawoo.co, or call +91 9747477502. Share a little about your business and goals, and the team will get back to you to plan next steps.'
+  }
 ]
 </script>
 
@@ -333,6 +358,11 @@ const logos = [
         </div>
       </div>
     </section>
+
+    <FaqSection
+      :items="faqs"
+      page-url="https://macawoo.co/services/branding-design"
+    />
 
     <!-- ═══════════════════════════════════════════
          BUILD YOUR BRAND CTA

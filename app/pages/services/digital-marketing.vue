@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { FaqItem } from '~/components/FaqSection.vue'
+
 const hoveredCard = ref<number | null>(null)
 
 useSeoMeta({
@@ -95,6 +97,29 @@ const logos = [
   { src: '/Images/Client_Logo/Pink_Label_logo_1@2x.png', alt: 'Pinklabel', h: 'h-[45px]' },
   { src: '/Images/Client_Logo/Asset_1@500x_1@2x.png', alt: 'Piok English', h: 'h-[52px]' },
   { src: '/Images/Client_Logo/Asset_1@500x_2@2x.png', alt: 'Go German', h: 'h-[54px]' }
+]
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What digital marketing services does Macawoo offer?',
+    answer: 'Macawoo offers content marketing, performance marketing, organic marketing (SEO) and social media marketing. Campaigns are data-driven and built to reach the right audience, tell the right story and deliver measurable results.'
+  },
+  {
+    question: 'Which advertising platforms does Macawoo run campaigns on?',
+    answer: 'Macawoo runs paid performance campaigns across Google, Meta (Facebook and Instagram), LinkedIn and other platforms, choosing channels based on where a brand\'s audience is and what return the campaign needs to deliver.'
+  },
+  {
+    question: 'What is the difference between organic and performance marketing?',
+    answer: 'Performance marketing is paid advertising that buys reach and is measured by results such as leads or sales. Organic marketing, including SEO and content, earns visibility on search engines and social platforms without paying per click, and compounds into long-term growth.'
+  },
+  {
+    question: 'Can Macawoo handle branding and digital marketing together?',
+    answer: 'Yes. Macawoo is a full-service agency offering branding and design, digital marketing and video production, so strategy, creative and campaigns can be run by one team.'
+  },
+  {
+    question: 'How do I start a digital marketing project with Macawoo?',
+    answer: 'Use the contact form at macawoo.co/contact, email info@macawoo.co, or call +91 9747477502. Share a little about your business and goals, and the team will get back to you to plan next steps.'
+  }
 ]
 </script>
 
@@ -266,6 +291,11 @@ const logos = [
         </template>
       </div>
     </section>
+
+    <FaqSection
+      :items="faqs"
+      page-url="https://macawoo.co/services/digital-marketing"
+    />
 
     <!-- ═══════════════════════════════════════════
          BUILD YOUR BRAND CTA

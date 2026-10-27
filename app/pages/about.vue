@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { FaqItem } from '~/components/FaqSection.vue'
+
 const hoveredCard = ref<number | null>(null)
 
 const { settings, fetchPromise: settingsPromise } = usePageSettings()
@@ -90,6 +92,29 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
 })
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What is Macawoo?',
+    answer: 'Macawoo is a creative and strategic branding agency based in Kochi, Kerala, India. It blends creative energy with business strategy to build brands that command attention and drive growth, offering branding and design, digital marketing and video production.'
+  },
+  {
+    question: 'What services does Macawoo offer?',
+    answer: 'Macawoo offers three services: Branding & Design (brand strategy, identity, packaging, UI/UX and corporate design), Digital Marketing (content, performance, organic and social media marketing) and Video Production (brand films, ads, reels, drone filming, VFX and animation).'
+  },
+  {
+    question: 'Where is Macawoo located?',
+    answer: 'Macawoo is based in Kochi, Kerala, India, and works with businesses across India and the UAE.'
+  },
+  {
+    question: 'What industries has Macawoo worked with?',
+    answer: 'Macawoo\'s clients span hospitality, family travel, overseas education, language training, medical tourism, bridal fashion and jewellery, including Le Crown Vagamon, TakeMyFamily, TAB, Go German, Medfly Medical Tourism, Pinklabel and Madhurag Gold and Diamonds.'
+  },
+  {
+    question: 'How can I contact Macawoo?',
+    answer: 'Use the contact form at macawoo.co/contact, email info@macawoo.co, or call +91 9747477502. Share a little about your business and goals, and the team will get back to you to plan next steps.'
+  }
+]
 </script>
 
 <template>
@@ -322,6 +347,11 @@ onUnmounted(() => {
         </p>
       </div>
     </section>
+
+    <FaqSection
+      :items="faqs"
+      page-url="https://macawoo.co/about"
+    />
 
     <!-- CTA Section -->
     <section class="bg-brand-yellow-500 py-20 md:py-28 text-center flex flex-col items-center justify-center">

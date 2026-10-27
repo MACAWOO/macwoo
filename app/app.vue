@@ -77,6 +77,16 @@ useHead({
             'url': siteUrl,
             'logo': `${siteUrl}/icon-512.png`,
             'email': 'info@macawoo.co',
+            'telephone': '+91-9747477502',
+            'contactPoint': {
+              '@type': 'ContactPoint',
+              'contactType': 'sales',
+              'telephone': '+91-9747477502',
+              'email': 'info@macawoo.co',
+              'url': `${siteUrl}/contact`,
+              'areaServed': ['IN', 'AE'],
+              'availableLanguage': ['English']
+            },
             'description': 'Macawoo is a full-service creative and strategic branding agency. We blend raw creative energy with executive-level precision to craft brands that command attention and drive growth.',
             'address': {
               '@type': 'PostalAddress',
@@ -95,7 +105,9 @@ useHead({
             ],
             'sameAs': [
               'https://www.linkedin.com/company/macawoo-official',
-              'https://www.instagram.com/macawooofficial'
+              'https://www.instagram.com/macawooofficial',
+              'https://www.facebook.com/share/1BscUJCSii/',
+              'https://youtube.com/@macawooofficial'
             ]
           },
           {

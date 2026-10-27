@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { FaqItem } from '~/components/FaqSection.vue'
+
 const hoveredCard = ref<number | null>(null)
 const { settings, fetchPromise: settingsPromise } = usePageSettings()
 if (settingsPromise) {
@@ -14,7 +16,7 @@ const getYouTubeEmbedUrl = (url?: string) => {
   if (!url) return ''
   const cleanUrl = url.trim().replace(/\/+$/, '')
   let videoId = ''
-  
+
   const vMatch = cleanUrl.match(/[?&]v(?:i)?=([^&#?]+)/i)
   if (vMatch && vMatch[1]) {
     videoId = vMatch[1]
@@ -29,11 +31,11 @@ const getYouTubeEmbedUrl = (url?: string) => {
       }
     }
   }
-  
+
   if (videoId) {
     videoId = (videoId.split(/[?&#]/)[0] || '').trim()
   }
-  
+
   return videoId && videoId.length === 11 ? `https://www.youtube.com/embed/${videoId}?controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1` : url
 }
 
@@ -130,6 +132,29 @@ const logos = [
   { src: '/Images/Client_Logo/Pink_Label_logo_1@2x.png', alt: 'Pinklabel', h: 'h-[45px]' },
   { src: '/Images/Client_Logo/Asset_1@500x_1@2x.png', alt: 'Piok English', h: 'h-[52px]' },
   { src: '/Images/Client_Logo/Asset_1@500x_2@2x.png', alt: 'Go German', h: 'h-[54px]' }
+]
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What types of videos does Macawoo produce?',
+    answer: 'Macawoo produces brand films, commercial ads, social media reels, corporate explainers, real estate walkthroughs, travel videos and testimonial shoots.'
+  },
+  {
+    question: 'Does Macawoo offer drone filming, VFX and animation?',
+    answer: 'Yes. Macawoo provides FPV drone piloting, VFX editing and high-end post-production, as well as motion graphics and 2D/3D animation to bring stories to life.'
+  },
+  {
+    question: 'Why should a brand invest in video?',
+    answer: 'Video shows a product, place or team in a way still images and text cannot. A well-made brand film or ad holds attention, explains quickly, and gives a brand content it can reuse across its website, social media and advertising.'
+  },
+  {
+    question: 'Where is Macawoo based?',
+    answer: 'Macawoo is based in Kochi, Kerala, India, and works with businesses across India and the UAE.'
+  },
+  {
+    question: 'How do I start a video project with Macawoo?',
+    answer: 'Use the contact form at macawoo.co/contact, email info@macawoo.co, or call +91 9747477502. Share a little about your business and goals, and the team will get back to you to plan next steps.'
+  }
 ]
 </script>
 
@@ -321,7 +346,7 @@ const logos = [
             class="w-full h-full border-0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
-          ></iframe>
+          />
           <video
             v-else
             :key="'native-' + settings.servicesVideoShowreel"
@@ -340,6 +365,11 @@ const logos = [
         </div>
       </div>
     </section>
+
+    <FaqSection
+      :items="faqs"
+      page-url="https://macawoo.co/services/video-production"
+    />
 
     <!-- ═══════════════════════════════════════════
          BUILD YOUR BRAND CTA (Ready to Command Attention?)
