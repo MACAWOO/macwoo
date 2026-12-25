@@ -629,9 +629,12 @@ onUnmounted(() => {
           </div>
 
           <!-- Cards Grid (Horizontal Alignment restored) -->
+          <!-- The mobile side padding centres the first 85vw card at scroll 0. With any
+               other value, snap-mandatory scrolls the carousel during first paint, and
+               Chrome stops recording LCP at the first scroll. -->
           <div
             ref="carouselRef"
-            class="flex md:grid overflow-x-auto md:overflow-x-visible snap-x snap-mandatory md:snap-none md:grid-cols-3 gap-6 md:gap-8 my-auto max-w-[1000px] w-full mx-auto px-4 md:px-0 no-scrollbar scroll-smooth no-reveal-spotlight"
+            class="flex md:grid overflow-x-auto md:overflow-x-visible snap-x snap-mandatory md:snap-none md:grid-cols-3 gap-6 md:gap-8 my-auto max-w-[1000px] w-full mx-auto px-[max(0px,calc(50%-42.5vw))] md:px-0 no-scrollbar scroll-smooth no-reveal-spotlight"
             @scroll="onCarouselScroll"
           >
             <!-- Card 1: Branding & Design -->
