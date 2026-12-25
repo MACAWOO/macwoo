@@ -129,7 +129,8 @@ export default defineEventHandler(async (event) => {
     .from('Website_images')
     .upload(fileName, fileData.data, {
       contentType,
-      cacheControl: '3600',
+      // Names are timestamped and never overwritten, so they can cache for good.
+      cacheControl: '31536000',
       upsert: false
     })
 

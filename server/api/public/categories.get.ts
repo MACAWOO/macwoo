@@ -1,8 +1,11 @@
 import { defineEventHandler, setResponseHeaders } from 'h3'
-import { serverSupabase, publicCacheHeaders } from '../../utils/supabase'
+import { serverSupabase, publicCacheHeaders, cacheGet, cacheSet } from '../../utils/supabase'
 
 export default defineEventHandler(async (event) => {
   setResponseHeaders(event, publicCacheHeaders())
+
+  const cached = cacheGet<unknown>('categories')
+  if (cached) return cached
 
   const { data, error } = await serverSupabase()
     .from('categories')
@@ -14,5 +17,5 @@ export default defineEventHandler(async (event) => {
     return []
   }
 
-  return data || []
+  return cacheSet('categories', data || [])
 })

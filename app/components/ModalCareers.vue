@@ -278,6 +278,7 @@ const handleSubmit = async () => {
         <!-- Cloudflare Turnstile -->
         <Turnstile
           ref="turnstileRef"
+          eager
           @verify="handleVerify"
           @expire="handleExpire"
           @error="handleExpire"

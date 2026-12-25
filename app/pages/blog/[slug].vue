@@ -32,7 +32,6 @@ const category = computed(() => (post.value as { category?: string } | undefined
 useSeoMeta({
   title: () => post.value ? `${post.value.title} — Macawoo Blog` : 'Macawoo Blog',
   description: () => post.value ? post.value.excerpt : '',
-  keywords: () => [post.value?.title, category.value, 'Macawoo blog', 'branding', 'digital marketing'].filter(Boolean).join(', '),
   ogTitle: () => post.value ? `${post.value.title} — Macawoo Blog` : 'Macawoo Blog',
   ogDescription: () => post.value ? post.value.excerpt : '',
   ogType: 'article',
@@ -41,6 +40,10 @@ useSeoMeta({
   articleSection: category,
   twitterCard: 'summary_large_image',
   twitterImage: absoluteImageUrl
+})
+
+useHead({
+  meta: [{ name: 'keywords', content: () => [post.value?.title, category.value, 'Macawoo blog', 'branding', 'digital marketing'].filter(Boolean).join(', ') }]
 })
 
 useHead({

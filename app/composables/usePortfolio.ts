@@ -84,9 +84,10 @@ export function usePortfolio() {
     await activeFetchPromise
   }
 
-  // Trigger fetch on server or if empty
+  // Fetch if empty. The state is per request on the server, so a second caller
+  // in the same render reuses what the first one loaded.
   let fetchPromise: Promise<void> | null = null
-  if (import.meta.server || projects.value.length === 0) {
+  if (projects.value.length === 0) {
     fetchPromise = fetchProjects()
   }
 

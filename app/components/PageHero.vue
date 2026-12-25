@@ -89,12 +89,18 @@ watch(() => props.video, () => {
   })
 })
 
+const $img = useImage()
+
 useHead({
   // NOTE: deliberately no <link rel=preload as=video>. The hero video is a
   // decorative background, not the LCP element — preloading it high-priority
   // starves the real LCP (hero image/text) of bandwidth on first paint.
-  link: computed(() => props.image
-    ? [{ rel: 'preload', as: 'image', href: props.image, fetchpriority: 'high' }]
+  //
+  // The image is preloaded only when it is the hero. Behind a video it is a
+  // short-lived placeholder and must not compete with CSS, JS and fonts.
+  // `$img` gives the same URL the <NuxtImg> below requests.
+  link: computed(() => props.image && !props.video
+    ? [{ rel: 'preload', as: 'image', href: $img(props.image), fetchpriority: 'high' }]
     : [])
 })
 
@@ -184,7 +190,6 @@ onUnmounted(() => {
       class="absolute inset-0 w-full h-full object-cover opacity-30"
       :class="imageClass"
       :style="imageStyle"
-      preload
       format="webp"
     />
 

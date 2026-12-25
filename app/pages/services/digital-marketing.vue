@@ -6,9 +6,12 @@ const hoveredCard = ref<number | null>(null)
 useSeoMeta({
   title: 'Digital Marketing & Performance Growth — Strategic Branding Agency | Macawoo',
   description: 'Macawoo is a creative and strategic branding agency delivering data-driven digital marketing campaigns that reach the right audience and deliver high ROI.',
-  keywords: 'creative and strategic branding agency, digital marketing agency, strategic brand marketing, performance marketing',
   ogTitle: 'Digital Marketing & Performance Growth — Strategic Branding Agency | Macawoo',
   ogDescription: 'Macawoo is a creative and strategic branding agency delivering data-driven digital marketing campaigns that reach the right audience and deliver high ROI.'
+})
+
+useHead({
+  meta: [{ name: 'keywords', content: 'creative and strategic branding agency, digital marketing agency, strategic brand marketing, performance marketing' }]
 })
 
 const siteUrl = 'https://macawoo.co'

@@ -115,15 +115,15 @@ export default defineNuxtConfig({
   },
 
   image: {
-    // NOTE: `provider: 'none'` is the honest description of what actually runs
-    // here. On the cloudflare-pages preset there is no IPX handler (it needs
-    // sharp, which cannot run on Workers), so <NuxtImg> emits the original URL
-    // untouched — `format`, `quality` and `screens` below are inert.
-    //
-    // To make them real, enable Cloudflare image transformations on the zone and
-    // switch to `provider: 'cloudflare'` with `cloudflare: { baseURL: <site url> }`.
-    // Until then, keep source assets pre-optimised.
-    provider: 'none',
+    // There is no IPX handler on Cloudflare (it needs sharp), so local files are
+    // served as they are: keep them pre-optimised. CMS images on Supabase are
+    // resized and re-encoded by Supabase's image transformations (a Pro plan
+    // feature, billed per source image beyond the included quota). To switch
+    // that off, set this back to 'none'.
+    provider: 'supabaseTransform',
+    providers: {
+      supabaseTransform: { provider: '~/providers/supabase-transform' }
+    },
     format: ['webp', 'avif', 'png', 'jpg'],
     quality: 80,
     screens: {

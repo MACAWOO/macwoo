@@ -22,9 +22,12 @@ const pageLink = (n: number) => n <= 1 ? { path: '/blog' } : { path: '/blog', qu
 useSeoMeta({
   title: () => `Blog & Insights${currentPage.value > 1 ? ` (Page ${currentPage.value})` : ''} — Creative and Strategic Branding Agency | Macawoo`,
   description: 'Ideas, insights, and expert perspectives on branding strategy, creative direction, and digital marketing from Macawoo.',
-  keywords: 'creative and strategic branding agency, brand strategy blog, design strategy, creative agency journal',
   ogTitle: 'Blog & Insights — Creative and Strategic Branding Agency | Macawoo',
   ogDescription: 'Ideas, insights, and expert perspectives on branding strategy, creative direction, and digital marketing from Macawoo.'
+})
+
+useHead({
+  meta: [{ name: 'keywords', content: 'creative and strategic branding agency, brand strategy blog, design strategy, creative agency journal' }]
 })
 
 const siteUrl = 'https://macawoo.co'

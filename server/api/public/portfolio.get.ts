@@ -1,9 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { defineEventHandler, setResponseHeaders } from 'h3'
-import { serverSupabase, publicCacheHeaders } from '../../utils/supabase'
+import { serverSupabase, publicCacheHeaders, cacheGet, cacheSet } from '../../utils/supabase'
 
 export default defineEventHandler(async (event) => {
   setResponseHeaders(event, publicCacheHeaders())
+
+  const cached = cacheGet<unknown>('portfolio')
+  if (cached) return cached
 
   const { data, error } = await serverSupabase()
     .from('portfolio_projects')
@@ -15,7 +18,7 @@ export default defineEventHandler(async (event) => {
     return []
   }
 
-  return (data || []).map((d: any) => ({
+  return cacheSet('portfolio', (data || []).map((d: any) => ({
     slug: d.slug,
     title: d.title,
     subtitle: d.subtitle,
@@ -32,5 +35,5 @@ export default defineEventHandler(async (event) => {
     storyParagraphs: d.story_paragraphs || [],
     featured: d.published !== false,
     displayOrder: d.sort_order
-  }))
+  })))
 })

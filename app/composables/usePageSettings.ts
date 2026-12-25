@@ -83,10 +83,10 @@ export function usePageSettings() {
     await activeFetchPromise
   }
 
-  // Fetch on the server, or on the client only when nothing was hydrated
-  // (i.e. the SPA-rendered admin area).
+  // Fetch only when this request (server) or the hydrated page (client) does not
+  // already hold real values.
   let fetchPromise: Promise<void> | null = null
-  if (import.meta.server || !loaded.value) {
+  if (!loaded.value) {
     fetchPromise = fetchSettings()
   }
 

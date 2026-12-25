@@ -1,9 +1,12 @@
 import { defineEventHandler, setResponseHeaders } from 'h3'
-import { serverSupabase, publicCacheHeaders } from '../../utils/supabase'
+import { serverSupabase, publicCacheHeaders, cacheGet, cacheSet } from '../../utils/supabase'
 import { defaultPageSettings, mapDbToPageSettings } from '../../../shared/page-settings'
 
 export default defineEventHandler(async (event) => {
   setResponseHeaders(event, publicCacheHeaders())
+
+  const cached = cacheGet<unknown>('page-settings')
+  if (cached) return cached
 
   const { data, error } = await serverSupabase()
     .from('page_settings')
@@ -16,5 +19,5 @@ export default defineEventHandler(async (event) => {
     return { ...defaultPageSettings }
   }
 
-  return data ? mapDbToPageSettings(data) : { ...defaultPageSettings }
+  return cacheSet('page-settings', data ? mapDbToPageSettings(data) : { ...defaultPageSettings })
 })

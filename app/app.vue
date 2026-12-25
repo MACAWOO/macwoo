@@ -44,6 +44,16 @@ useHead({
   }
 })
 
+// If a resized Supabase image fails (transformations disabled or over quota),
+// load the original instead. Inline so it is listening before hydration.
+useHead({
+  script: [{
+    key: 'image-fallback',
+    tagPriority: 'high',
+    innerHTML: `addEventListener('error',function(e){var i=e.target,p='/storage/v1/render/image/public/';if(i.tagName!=='IMG'||i.src.indexOf(p)<0)return;i.removeAttribute('srcset');i.src=i.src.split('?')[0].replace(p,'/storage/v1/object/public/')},true)`
+  }]
+})
+
 // Site-wide defaults.
 useHead({
   titleTemplate: title => (title && title.includes('Macawoo')) ? title : (title ? `${title} — Macawoo` : 'Macawoo — Creative and Strategic Branding Agency')

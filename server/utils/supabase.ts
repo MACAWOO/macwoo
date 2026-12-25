@@ -24,3 +24,24 @@ export function serverSupabase(): SupabaseClient {
 export function publicCacheHeaders() {
   return { 'cache-control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=600' }
 }
+
+// Short in-memory cache for public reads, per worker isolate. Stores settled
+// data only (never promises: sharing a pending promise across requests hangs
+// on workerd). Failed reads are not cached, so errors never stick.
+const CACHE_TTL_MS = 60_000
+const cache = new Map<string, { at: number, value: unknown }>()
+
+export function cacheGet<T>(key: string): T | undefined {
+  const hit = cache.get(key)
+  if (!hit) return undefined
+  if (Date.now() - hit.at > CACHE_TTL_MS) {
+    cache.delete(key)
+    return undefined
+  }
+  return hit.value as T
+}
+
+export function cacheSet<T>(key: string, value: T): T {
+  cache.set(key, { at: Date.now(), value })
+  return value
+}

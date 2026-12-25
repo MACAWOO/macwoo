@@ -4,9 +4,12 @@
 useSeoMeta({
   title: 'Macawoo — Creative & Strategy Branding Agency in Kochi',
   description: 'We are a creative & strategy agency. We blend raw creative energy with executive-level precision to craft brands that command attention and drive growth.',
-  keywords: 'digital marketing agency India, online marketing company in india, top 10 digital marketing company in india, advertising agency in india, influencer marketing agency Kerala',
   ogTitle: 'Macawoo — Creative & Strategy Branding Agency in Kochi',
   ogDescription: 'We are a creative & strategy agency. We blend raw creative energy with executive-level precision to craft brands that command attention and drive growth.'
+})
+
+useHead({
+  meta: [{ name: 'keywords', content: 'digital marketing agency India, online marketing company in india, top 10 digital marketing company in india, advertising agency in india, influencer marketing agency Kerala' }]
 })
 
 // The Organization + WebSite nodes live in app.vue and cover every route; this
@@ -62,8 +65,12 @@ useHead({
 })
 
 const { settings, fetchPromise: settingsPromise } = usePageSettings()
+// Start the data ClientLogos and FeaturedWork need here too, so the three
+// reads run side by side during SSR instead of one after another.
+const { fetchPromise: logosPromise } = useClientLogos()
+const { fetchPromise: portfolioPromise } = usePortfolio()
 
-await (settingsPromise || Promise.resolve())
+await Promise.all([settingsPromise, logosPromise, portfolioPromise])
 
 const containerRef = ref<HTMLElement | null>(null)
 const textRevealRef = ref<HTMLElement | null>(null)
@@ -560,7 +567,6 @@ onUnmounted(() => {
                   <NuxtImg
                     src="/Images/Logo.png"
                     alt="Macawoo logo"
-                    preload
                     format="webp"
                     class="absolute left-0 top-0 w-[140px] h-[140px] object-contain"
                     :style="logoStyle"
